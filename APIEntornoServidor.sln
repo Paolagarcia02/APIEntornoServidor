@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APIEntornoServidor", "APIEntornoServidor.csproj", "{D1E975F1-F199-C3EA-E3B2-854A20685BE9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D1E975F1-F199-C3EA-E3B2-854A20685BE9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D1E975F1-F199-C3EA-E3B2-854A20685BE9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D1E975F1-F199-C3EA-E3B2-854A20685BE9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D1E975F1-F199-C3EA-E3B2-854A20685BE9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E1CD504E-0736-41A6-934A-2A081A558D05}
+	EndGlobalSection
+EndGlobal
