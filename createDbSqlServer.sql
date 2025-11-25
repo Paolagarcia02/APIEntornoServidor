@@ -2,7 +2,8 @@ CREATE DATABASE AutocareDB;
 USE AutocareDB;
 
 CREATE TABLE Client(
-    DNI VARCHAR(10) PRIMARY KEY,
+    clientId INT AUTO_INCREMENT PRIMARY KEY,
+    DNI VARCHAR(10) NOT NULL,
     firstName VARCHAR(100) NOT NULL,
     lastName VARCHAR(100) NOT NULL,
     telephone VARCHAR(15) NOT NULL,
@@ -35,8 +36,8 @@ CREATE TABLE Vehicle(
    manufacturingDate DATETIME,
    kilometers INT NOT NULL,
    isElectric BOOLEAN NOT NULL,
-   clientId VARCHAR(10) NOT NULL,
-   FOREIGN KEY (clientId) REFERENCES Client(DNI) ON DELETE CASCADE
+   clientId INT NOT NULL,
+   FOREIGN KEY (clientId) REFERENCES Client(clientId) ON DELETE CASCADE
 );
 
 CREATE TABLE Appointment(
@@ -75,10 +76,10 @@ VALUES
 
 INSERT INTO Vehicle (licensePlate, vehicleType, brandModel, manufacturingDate, kilometers, isElectric, clientId)
 VALUES 
-('1234-BBC', 'Car', 'Toyota Corolla', '2018-05-20', 85000, 0, '12345678A'),  
-('9876-HZY', 'Moto', 'Yamaha MT-07', '2022-01-15', 5000, 0, '12345678A'),    
-('5555-VAN', 'Van', 'Ford Transit', '2019-08-30', 150000, 0, 'B99887766'),   
-('0000-ELC', 'Car', 'Tesla Model 3', '2023-01-01', 12000, 1, '87654321Z');
+('1234-BBC', 'Car', 'Toyota Corolla', '2018-05-20', 85000, 0, 1),  
+('9876-HZY', 'Moto', 'Yamaha MT-07', '2022-01-15', 5000, 0, 2),    
+('5555-VAN', 'Van', 'Ford Transit', '2019-08-30', 150000, 0, 3),   
+('0000-ELC', 'Car', 'Tesla Model 3', '2023-01-01', 12000, 1, 1);
 
 INSERT INTO Appointment (issueDescription, entryDate, isFinished, hourSpent, price, vehicleId, mechanicId, serviceId)
 VALUES 
