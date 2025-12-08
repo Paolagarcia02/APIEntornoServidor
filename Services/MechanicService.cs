@@ -39,7 +39,7 @@ namespace WorkshopAPI.Services
 
         public async Task<bool> UpdateMechanicAsync(Mechanic mechanic)
         {
-            bool bRet = await _MechanicRepository.UpdateMechanicAsync(mechanic);
+            bool bRet = await _mechanicRepository.UpdateMechanicAsync(mechanic);
             return bRet;
         }
 

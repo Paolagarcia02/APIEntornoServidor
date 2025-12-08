@@ -14,7 +14,7 @@ namespace WorkshopAPI.Controllers
 
         public MechanicController(IMechanicService mechanicService)
         {
-            _MechanicService = mechanicService;
+            _mechanicService = mechanicService;
         }
 
         [HttpGet]

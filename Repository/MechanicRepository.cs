@@ -1,7 +1,7 @@
 using System.Data.Common;
 using WorkshopAPI.Exceptions;
 using WorkshopAPI.models;
-using MySql.Data.MySqlMechanic;
+using MySql.Data.MySqlClient;
 
 namespace WorkshopAPI.Repositories
 {
@@ -36,12 +36,12 @@ namespace WorkshopAPI.Repositories
                                 Salary = (double)reader.GetString(4),
                                 HiringDate = reader.GetDateTime(5)
                             };
-                            mechanic.Add(mechanic);
+                            mechanics.Add(mechanic);
                         }
                     }
                 }
             }
-            return mechanic;
+            return mechanics;
         }
 
 
@@ -131,7 +131,7 @@ namespace WorkshopAPI.Repositories
                     if (!string.IsNullOrEmpty(mechanic.FirstName)) command.Parameters.AddWithValue("@FirstName", mechanic.FirstName);
                     if (!string.IsNullOrEmpty(mechanic.LastName)) command.Parameters.AddWithValue("@LastName", mechanic.LastName);
                     if (!string.IsNullOrEmpty(mechanic.Specialty)) command.Parameters.AddWithValue("@Specialty", mechanic.Specialty);
-                    if (machanic.Salary > 0) command.Parameters.AddWithValue("@Salary", machanic.Salary);
+                    if (mechanic.Salary > 0) command.Parameters.AddWithValue("@Salary", mechanic.Salary);
                     if (DateTime.Now > mechanic.HiringDate) command.Parameters.AddWithValue("@HiringDate", mechanic.HiringDate);
                     int rowsAffected = await command.ExecuteNonQueryAsync();
                     if (rowsAffected != 1)
