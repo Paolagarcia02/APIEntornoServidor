@@ -26,6 +26,12 @@ namespace WorkshopAPI.Services
             return clients;
         }
 
+        public async Task<Client> GetOneClientAsync( int id)
+        {
+            Client client = await _clientRepository.GetOneClientAsync(id);
+            return client;
+        }
+
         public async Task<bool> AddClientAsync(Client client)
         {
             bool bRet = await _clientRepository.AddClientAsync(client);

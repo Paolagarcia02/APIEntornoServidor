@@ -43,6 +43,40 @@ public class ClientRepository : IClientRepository
         return clients;
     }
 
+    public async Task<Client> GetOneClientAsync(int id)
+    {
+        Client cliente = new Client
+        {
+            id = Id
+        };
+        using (var connection = new MySqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+            string query = "SELECT Id, DNI, FirstName, FastName, Telephone, Email, IsCompany FROM Client WHERE Id = @Id";
+            using (var command = new MySqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@Id", Id);
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
+                    {
+                        cliente = new Client
+                        {
+                           Id = reader.GetInt32(0),
+                            DNI = reader.GetString(1),
+                            FirstName = reader.GetString(2),
+                            LastName = reader.GetString(3),
+                            Telephone = reader.GetString(4),
+                            Email = reader.GetString(5),
+                            IsCompany = reader.GetBoolean(6)
+                        };
+                    }
+                }
+            }
+            return cliente;
+        }
+    }
+
 
 
     public async Task<bool> AddClientAsync(Client client)
