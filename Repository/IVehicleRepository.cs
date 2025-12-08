@@ -6,6 +6,7 @@ namespace WorkShopAPI.Repositories
     {
         
         public Task<List<GetVehicleDTO>> GetVehiclesAsync();
+        public Task<GetVehicleDTO> GetOneVehicleAsync(string licensePlate);
 
         public Task<bool> AddVehicleAsync(AddVehicleDTO addVehicleDTO);
 

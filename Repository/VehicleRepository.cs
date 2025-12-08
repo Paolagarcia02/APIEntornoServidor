@@ -47,6 +47,40 @@ public class VehicleRepository : IVehicleRepository
 
     }
 
+    public async Task<GetVehicleDTO> GetOneVehicleAsync(string licensePlate)
+    {
+        GetVehicleDTO vehicleDTO = null;
+        using (var connection = new MySqlConnection(_connectionString))
+        {
+            await connection.OpenAsync();
+            string query = "SELECT LicensePlate, VehicleType, BrandModel, ManufacturingDate, Kilometers, IsElectric, ClientId FROM Vehicle WHERE LicensePlate = @LicensePlate";
+            using (var command = new MySqlCommand(query, connection))
+            {
+                command.Parameters.AddWithValue("@LicensePlate", licensePlate);
+                using (var reader = await command.ExecuteReaderAsync())
+                {
+                    if (reader.Read())
+                    {
+                        vehicleDTO = new GetVehicleDTO
+                        {
+                            LicensePlate = reader.GetString(0),
+                            VehicleType = reader.GetString(1),
+                            BrandModel = reader.GetString(2),
+                            ManufacturingDate = reader.GetDateTime(3),
+                            Kilometers = reader.GetInt32(4),
+                            IsElectric = reader.GetBoolean(5),
+                            ClientId = reader.GetInt32(6)
+                        };
+                    }
+                }
+            }
+        }
+        return vehicleDTO;
+    }
+
+
+
+
     public async Task<bool> AddVehicleAsync(AddVehicleDTO addVehicleDTO)
     {
         bool bRet = true;

@@ -7,7 +7,7 @@ namespace WorkshopAPI.Services
     public class VehicleService : IVehicleService
     {
         private readonly IVehicleRepository _vehicleRepository;
-        private readonly IClientService _clientService; 
+        private readonly IClientService _clientService;
 
         public VehicleService(IVehicleRepository vehicleRepository, IClientService clientService)
         {
@@ -29,7 +29,7 @@ namespace WorkshopAPI.Services
                     ManufacturingDate = dto.ManufacturingDate,
                     Kilometers = dto.Kilometers,
                     IsElectric = dto.IsElectric,
-                    Client = await _clientService.GetOneClientAsync(dto.IdClient) 
+                    Client = await _clientService.GetOneClientAsync(dto.IdClient)
                 };
                 vehicles.Add(vehicle);
             }
@@ -50,6 +50,12 @@ namespace WorkshopAPI.Services
             }
 
             return vehicles;
+        }
+
+        public async Task<Vehicle> GetOneVehicleAsync(string licensePlate)
+        {
+            GetVehicleDTO dto = await _vehicleRepository.GetOneVehicleAsync(licensePlate);
+            return vehicle;
         }
         public async Task<bool> AddVehicleAsync(AddVehicleDTO addVehicleDTO)
         {
