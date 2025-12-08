@@ -2,7 +2,7 @@ CREATE DATABASE AutocareDB;
 USE AutocareDB;
 
 CREATE TABLE Client(
-    clientId INT AUTO_INCREMENT PRIMARY KEY,
+    Id INT AUTO_INCREMENT PRIMARY KEY,
     DNI VARCHAR(10) NOT NULL,
     firstName VARCHAR(100) NOT NULL,
     lastName VARCHAR(100) NOT NULL,
@@ -12,7 +12,7 @@ CREATE TABLE Client(
 );
 
 CREATE TABLE Service(
-    serviceId INT AUTO_INCREMENT PRIMARY KEY,
+    Id INT AUTO_INCREMENT PRIMARY KEY,
     serviceName VARCHAR(100) NOT NULL,
     description VARCHAR(255),
     basePrice DECIMAL(10, 2) NOT NULL CHECK (basePrice >= 0),
@@ -21,7 +21,7 @@ CREATE TABLE Service(
 );
 
 CREATE TABLE Mechanic(
-    mechanicId INT AUTO_INCREMENT PRIMARY KEY,
+    Id INT AUTO_INCREMENT PRIMARY KEY,
     firstName VARCHAR(100) NOT NULL,
     lastName VARCHAR(100) NOT NULL,
     specialty VARCHAR(100) NOT NULL,
@@ -37,11 +37,11 @@ CREATE TABLE Vehicle(
    kilometers INT NOT NULL,
    isElectric BOOLEAN NOT NULL,
    clientId INT NOT NULL,
-   FOREIGN KEY (clientId) REFERENCES Client(clientId) ON DELETE CASCADE
+   FOREIGN KEY (clientId) REFERENCES Client(Id) ON DELETE CASCADE
 );
 
 CREATE TABLE Appointment(
-    appointmentId INT AUTO_INCREMENT PRIMARY KEY,
+    Id INT AUTO_INCREMENT PRIMARY KEY,
     issueDescription VARCHAR(100) NOT NULL,
     entryDate DATETIME DEFAULT CURRENT_TIMESTAMP,
     isFinished BOOLEAN NOT NULL,
@@ -51,8 +51,8 @@ CREATE TABLE Appointment(
     mechanicId INT NOT NULL,
     serviceId INT NOT NULL,
     FOREIGN KEY (vehicleId) REFERENCES Vehicle(licensePlate) ON DELETE CASCADE,
-    FOREIGN KEY (mechanicId) REFERENCES Mechanic(mechanicId) ON DELETE CASCADE,
-    FOREIGN KEY (serviceId) REFERENCES Service(serviceId) ON DELETE CASCADE
+    FOREIGN KEY (mechanicId) REFERENCES Mechanic(Id) ON DELETE CASCADE,
+    FOREIGN KEY (serviceId) REFERENCES Service(Id) ON DELETE CASCADE
 );
 
 INSERT INTO Client (DNI, firstName, lastName, telephone, email, isCompany)
