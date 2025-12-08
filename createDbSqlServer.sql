@@ -44,7 +44,7 @@ CREATE TABLE Appointment(
     Id INT AUTO_INCREMENT PRIMARY KEY,
     IssueDescription VARCHAR(100) NOT NULL,
     EntryDate DATETIME DEFAULT CURRENT_TIMESTAMP,
-    EsFinished BOOLEAN NOT NULL,
+    IsFinished BOOLEAN NOT NULL,
     HourSpent INT,
     Price DECIMAL(10,2) NOT NULL CHECK (Price >= 0),
     VehicleId VARCHAR(8) NOT NULL,
