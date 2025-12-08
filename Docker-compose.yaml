@@ -2,14 +2,12 @@ version: '1.0'
 
 services:
   api:
-    build: 
-      context: ./backend/ 
-      dockerfile: Dockerfile
+    image: paolagarcia02/workshop-api:v1
     ports:
       - "8307:8080"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
-      # - ConnectionStrings__DefaultConnection=server=mysql;Port=7038;uid=\"root\";pwd=\"MySup3rP4ssw0rd!\";database=AutocareDB;
+      - ConnectionStrings__AutocareDB=Server=mysql;Port=3306;Database=AutocareDB;Uid=root;Pwd=MySup3rP4ssw0rd!;
     depends_on:
       - mysql
 
