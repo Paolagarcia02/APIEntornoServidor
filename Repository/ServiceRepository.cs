@@ -1,7 +1,7 @@
 using System.Data.Common;
-using Biblio.Exceptions;
-using Biblio.models;
-using MySql.Data.MySqlService;
+using WorkshopAPI.Exceptions;
+using WorkshopAPI.models;
+using MySql.Data.MySqlClient;
 
 namespace WorkshopAPI.Repositories
 {
@@ -9,7 +9,7 @@ namespace WorkshopAPI.Repositories
     {
         private readonly string _connectionString;
 
-        public ClientRepository(Iconfiguration configuration)
+        public ServiceRepository(Iconfiguration configuration)
         {
             _connectionString = configuration.GetConnectionString("AutocareDB") ?? "";
         }
@@ -43,6 +43,45 @@ namespace WorkshopAPI.Repositories
             }
             return services;
         }
+
+        public async Task<Service> GetOneServiceAsync(int id)
+        {
+            Service service = new Service
+            {
+                Id = id
+            };
+
+            using (var connection = new MySqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = "SELECT Id, ServiceName, Description, BasePrice, EstimatedDurationMin, RequiresParts FROM Service WHERE Id = @Id";
+
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", id);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            service = new Service
+                            {
+                                Id = reader.GetInt32(0),
+                                ServiceName = reader.GetString(1),
+                                Description = reader.GetString(2),
+                                BasePrice = (double)reader.GetString(3),
+                                EstimatedDurationMin = reader.GetInt(4),
+                                RequiresParts = reader.GetBoolean(5)
+                            };
+                        }
+                    }
+                }
+            }
+
+            return service;
+        }
+
 
         public Task<bool> AddServiceAsync(Service service)
         {
@@ -91,7 +130,6 @@ namespace WorkshopAPI.Repositories
                     command.Parameters.AddWithValue("@Id", service.Id);
                     if (!string.IsNullOrEmpty(service.ServiceName)) command.Parameters.AddWithValue("@ServiceName", service.ServiceName);
                     if (!string.IsNullOrEmpty(service.Description)) command.Parameters.AddWithValue("@Description", service.Description);
-                    if (!string.IsNullOrEmpty(service.LastName)) command.Parameters.AddWithValue("@lastName", service.LastName);
                     if (service.EstimatedDurationMin > 0) command.Parameters.AddWithValue("@EstimatedDurationMin", service.EstimatedDurationMin);
                     if (service.RequiresParts != null) command.Parameters.AddWithValue("@RequiresParts", service.RequiresParts);
                     int rowsAffected = await command.ExecuteNonQueryAsync();
@@ -102,6 +140,7 @@ namespace WorkshopAPI.Repositories
                     }
                 }
             }
+            return bRet;
         }
 
 
