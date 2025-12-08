@@ -1,4 +1,4 @@
-namespace WorkShopAPI.DTOs
+namespace WorkshopAPI.DTOs
 {
 
     public class GetVehicleDTO

@@ -29,7 +29,7 @@ namespace WorkshopAPI.Services
                     ManufacturingDate = dto.ManufacturingDate,
                     Kilometers = dto.Kilometers,
                     IsElectric = dto.IsElectric,
-                    Client = await _clientService.GetOneClientAsync(dto.IdClient)
+                    Client = await _clientService.GetOneClientAsync(dto.ClientId)
                 };
                 vehicles.Add(vehicle);
             }
@@ -55,6 +55,19 @@ namespace WorkshopAPI.Services
         public async Task<Vehicle> GetOneVehicleAsync(string licensePlate)
         {
             GetVehicleDTO dto = await _vehicleRepository.GetOneVehicleAsync(licensePlate);
+            
+            if (dto == null) return null; 
+            Vehicle vehicle = new Vehicle
+            {
+                LicensePlate = dto.LicensePlate,
+                VehicleType = dto.VehicleType,
+                BrandModel = dto.BrandModel,
+                ManufacturingDate = dto.ManufacturingDate,
+                Kilometers = dto.Kilometers,
+                IsElectric = dto.IsElectric,
+                Client = await _clientService.GetOneClientAsync(dto.ClientId)
+            };
+
             return vehicle;
         }
         public async Task<bool> AddVehicleAsync(AddVehicleDTO addVehicleDTO)

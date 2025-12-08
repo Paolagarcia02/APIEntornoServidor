@@ -1,8 +1,8 @@
 using System.Data;
 using System.Data.Common;
 using MySql.Data.MySqlClient;
-using WorkShopAPI.DTOs;
-using WorkShopAPI.Exceptions;
+using WorkshopAPI.DTOs;
+using WorkshopAPI.Exceptions;
 
 namespace WorkshopAPI.Repositories;
 
@@ -124,13 +124,12 @@ public class VehicleRepository : IVehicleRepository
             if (updateVehicleDTO.ManufacturingDate != null) query += " , ManufacturingDate = @ManufacturingDate ";
             if (updateVehicleDTO.Kilometers != null) query += " , Kilometers = @Kilometers ";
             if (updateVehicleDTO.IsElectric != null) query += " , IsElectric = @IsElectric ";
-            if (updateVehicleDTO.ClientId != null) query += " , ClientId = @ClientId "; // Por si cambiamos de dueño
+            if (updateVehicleDTO.ClientId != null) query += " , ClientId = @ClientId "; 
 
             query += " WHERE LicensePlate = @LicensePlate ;";
 
-            using (MySqlCommand command = new MySqlCommand(query, conn))
+            using (var command = new MySqlCommand(query, connection))
             {
-                // Añadimos parámetros solo si no son nulos
                 if (!string.IsNullOrEmpty(updateVehicleDTO.VehicleType)) command.Parameters.AddWithValue("@VehicleType", updateVehicleDTO.VehicleType);
                 if (!string.IsNullOrEmpty(updateVehicleDTO.BrandModel)) command.Parameters.AddWithValue("@BrandModel", updateVehicleDTO.BrandModel);
                 if (updateVehicleDTO.ManufacturingDate != null) command.Parameters.AddWithValue("@ManufacturingDate", updateVehicleDTO.ManufacturingDate);
