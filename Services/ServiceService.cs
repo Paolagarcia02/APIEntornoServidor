@@ -26,6 +26,12 @@ namespace WorkshopAPI.Services
             return services;
         }
 
+        public async Task<Service> GetOneServiceAsync(int id)
+        {
+            Service service = await _serviceRepository.GetOneServiceAsync(id);
+            return service;
+        }
+
         public async Task<bool> AddServiceAsync(Service service)
         {
             bool bRet = await _serviceRepository.AddServiceAsync(service);

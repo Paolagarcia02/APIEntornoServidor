@@ -44,6 +44,45 @@ namespace WorkshopAPI.Repositories
             return services;
         }
 
+        public async Task<Service> GetOneServiceAsync(int id)
+        {
+            Service service = new Service
+            {
+                Id = id
+            };
+
+            using (var connection = new MySqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = "SELECT Id, ServiceName, Description, BasePrice, EstimatedDurationMin, RequiresParts FROM Service WHERE Id = @Id";
+
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", id);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            service = new Service
+                            {
+                                Id = reader.GetInt32(0),
+                                ServiceName = reader.GetString(1),
+                                Description = reader.GetString(2),
+                                BasePrice = (double)reader.GetString(3),
+                                EstimatedDurationMin = reader.GetInt(4),
+                                RequiresParts = reader.GetBoolean(5)
+                            };
+                        }
+                    }
+                }
+            }
+
+            return service;
+        }
+
+
         public Task<bool> AddServiceAsync(Service service)
         {
             bool bRet = true;
