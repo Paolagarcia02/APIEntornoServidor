@@ -1,4 +1,4 @@
-namespace WorkShopAPI.Models
+namespace WorkshopAPI.Models
 {
 
     public class Client

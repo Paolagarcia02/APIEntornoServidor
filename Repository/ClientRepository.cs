@@ -52,7 +52,7 @@ public class ClientRepository : IClientRepository
         using (var connection = new MySqlConnection(_connectionString))
         {
             await connection.OpenAsync();
-            string query = "SELECT Id, DNI, FirstName, FastName, Telephone, Email, IsCompany FROM Client WHERE Id = @Id";
+            string query = "SELECT Id, DNI, FirstName, LastName, Telephone, Email, IsCompany FROM Client WHERE Id = @Id";
             using (var command = new MySqlCommand(query, connection))
             {
                 command.Parameters.AddWithValue("@Id", Id);
@@ -85,7 +85,7 @@ public class ClientRepository : IClientRepository
         using (var connection = new MySqlConnection(_connectionString))
         {
             await connection.OpenAsync();
-            string query = "INSERT INTO Client (Id, DNI, FirstName, FastName, Telephone, Email, IsCompany) VALUES (@Id, @DNI, @FirstName, @LastName, @Telephone, @Email, @IsCompany)";
+            string query = "INSERT INTO Client (Id, DNI, FirstName, LastName, Telephone, Email, IsCompany) VALUES (@Id, @DNI, @FirstName, @LastName, @Telephone, @Email, @IsCompany)";
             using (var command = new MySqlCommand(query, connection))
             {
                 command.Parameters.AddWithValue("@Id",client.Id);
@@ -128,7 +128,7 @@ public class ClientRepository : IClientRepository
                 command.Parameters.AddWithValue("@Id", client.Id);
                 if (!string.IsNullOrEmpty(client.DNI)) command.Parameters.AddWithValue("@DNI", client.DNI);
                 if (!string.IsNullOrEmpty(client.FirstName)) command.Parameters.AddWithValue("@FirstName", client.FirstName);
-                if (!string.IsNullOrEmpty(client.LastName)) command.Parameters.AddWithValue("@FastName", client.LastName);
+                if (!string.IsNullOrEmpty(client.LastName)) command.Parameters.AddWithValue("@LastName", client.LastName);
                 if (!string.IsNullOrEmpty(client.Telephone)) command.Parameters.AddWithValue("@Telephone", client.Telephone);
                 if (!string.IsNullOrEmpty(client.Email)) command.Parameters.AddWithValue("@Email", client.Email);
                 if (client.IsCompany != null) command.Parameters.AddWithValue("@IsCompany", client.IsCompany);
