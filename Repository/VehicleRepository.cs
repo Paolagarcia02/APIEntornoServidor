@@ -1,6 +1,6 @@
 using System.Data;
 using System.Data.Common;
-using MySql.Data.MySqlVehicle;
+using MySql.Data.MySqlClient;
 using WorkShopAPI.DTOs;
 using WorkShopAPI.Exceptions;
 
@@ -10,7 +10,7 @@ public class VehicleRepository : IVehicleRepository
 {
     private readonly string _connectionString;
 
-    public VehicleRepository(Iconfiguration configuration)
+    public VehicleRepository(IConfiguration configuration)
     {
         _connectionString = configuration.GetConnectionString("AutocareDB") ?? "";
     }
