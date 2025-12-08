@@ -1,6 +1,6 @@
 using System.Data.Common;
-using Biblio.Exceptions;
-using Biblio.models;
+using WorkshopAPI.Exceptions;
+using WorkshopAPI.models;
 using MySql.Data.MySqlService;
 
 namespace WorkshopAPI.Repositories
@@ -91,7 +91,6 @@ namespace WorkshopAPI.Repositories
                     command.Parameters.AddWithValue("@Id", service.Id);
                     if (!string.IsNullOrEmpty(service.ServiceName)) command.Parameters.AddWithValue("@ServiceName", service.ServiceName);
                     if (!string.IsNullOrEmpty(service.Description)) command.Parameters.AddWithValue("@Description", service.Description);
-                    if (!string.IsNullOrEmpty(service.LastName)) command.Parameters.AddWithValue("@lastName", service.LastName);
                     if (service.EstimatedDurationMin > 0) command.Parameters.AddWithValue("@EstimatedDurationMin", service.EstimatedDurationMin);
                     if (service.RequiresParts != null) command.Parameters.AddWithValue("@RequiresParts", service.RequiresParts);
                     int rowsAffected = await command.ExecuteNonQueryAsync();
