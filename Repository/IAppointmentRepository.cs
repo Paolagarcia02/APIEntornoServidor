@@ -1,6 +1,6 @@
-using WorkShopAPI.DTOs;
+using WorkshopAPI.DTOs;
 
-namespace WorkShopAPI.Repositories
+namespace WorkshopAPI.Repositories
 {
     public interface IAppointmentRepository
     {

@@ -1,6 +1,6 @@
-using WorkShopAPI.Models;
+using WorkshopAPI.Models;
 
-namespace WorkShopAPI.Models
+namespace WorkshopAPI.Models
 {
     public class Appointment
     {

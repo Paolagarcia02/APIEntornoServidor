@@ -1,11 +1,11 @@
 using System.Data;
 using System.Data.Common;
 using MySql.Data.MySqlClient;
-using WorkShopAPI.DTOs;
-using WorkShopAPI.Exceptions;
-using Microsoft.Extensions.Configuration; // Necesario para IConfiguration
+using WorkshopAPI.DTOs;
+using WorkshopAPI.Exceptions;
+using Microsoft.Extensions.Configuration; 
 
-namespace WorkShopAPI.Repositories
+namespace WorkshopAPI.Repositories
 {
     public class AppointmentRepository : IAppointmentRepository
     {
@@ -13,7 +13,6 @@ namespace WorkShopAPI.Repositories
 
         public AppointmentRepository(IConfiguration configuration)
         {
-            // Asegúrate que el nombre "AutocareDB" coincida con tu appsettings.json
             _connectionString = configuration.GetConnectionString("AutocareDB") ?? "";
         }
 
@@ -23,7 +22,6 @@ namespace WorkShopAPI.Repositories
             using (var connection = new MySqlConnection(_connectionString))
             {
                 await connection.OpenAsync();
-                // OJO: El orden de columnas aquí debe coincidir con el reader.Get... de abajo
                 string query = "SELECT Id, IssueDescription, EntryDate, IsFinished, HourSpent, Price, VehicleId, MechanicId, ServiceId FROM Appointment;";
                 
                 using (var command = new MySqlCommand(query, connection))
@@ -39,11 +37,10 @@ namespace WorkShopAPI.Repositories
                                 EntryDate = reader.GetDateTime(2),
                                 IsFinished = reader.GetBoolean(3),
                                 
-                                // IMPORTANTE: HourSpent puede ser NULL en la BD. Hay que comprobarlo.
                                 HourSpent = reader.IsDBNull(4) ? null : reader.GetInt32(4),
                                 
                                 Price = reader.GetDecimal(5),
-                                VehicleId = reader.GetString(6), // LicensePlate
+                                VehicleId = reader.GetString(6), 
                                 MechanicId = reader.GetInt32(7),
                                 ServiceId = reader.GetInt32(8)
                             };
