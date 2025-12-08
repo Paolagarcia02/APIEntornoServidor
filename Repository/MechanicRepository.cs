@@ -44,6 +44,8 @@ namespace WorkshopAPI.Repositories
             return mechanic;
         }
 
+
+
         public Task<bool> AddMechanicAsync(Mechanic mechanic)
         {
             bool bRet = true;
@@ -68,6 +70,44 @@ namespace WorkshopAPI.Repositories
                 }
             }
             return bRet;
+        }
+
+        public async Task<Mechanic> GetOneMechanicAsync(int id)
+        {
+            Mechanic mechanic = new Mechanic
+            {
+                Id = id
+            };
+
+            using (var connection = new MySqlConnection(_connectionString))
+            {
+                await connection.OpenAsync();
+
+                string query = "SELECT Id, FirstName, LastName, Specialty, Salary, HiringDate FROM Mechanic WHERE Id = @Id";
+
+                using (var command = new MySqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@Id", id);
+
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        while (await reader.ReadAsync())
+                        {
+                            mechanic = new Mechanic
+                            {
+                                Id = reader.GetInt32(0),
+                                FirstName = reader.GetString(1),
+                                LastName = reader.GetString(2),
+                                Specialty = reader.GetString(3),
+                                Salary = (double)reader.GetString(4),
+                                HiringDate = reader.GetDateTime(5)
+                            };
+                        }
+                    }
+                }
+            }
+
+            return mechanic;
         }
 
         public async Task<bool> UpdateMechanicAsync(Mechanic mechanic)

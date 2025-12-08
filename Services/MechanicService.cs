@@ -26,6 +26,11 @@ namespace WorkshopAPI.Services
             return mechanics;
         }
 
+        public async Task<Mechanic> GetOneMechanicAsync(int id)
+        {
+            Mechanic mechanic = await _mechanicRepository.GetOneMechanicAsync(id);
+            return mechanic;
+        }
         public async Task<bool> AddMechanicAsync(Mechanic mechanic)
         {
             bool bRet = await _mechanicRepository.AddMechanicAsync(mechanic);
