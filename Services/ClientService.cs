@@ -40,7 +40,7 @@ namespace WorkshopAPI.Services
 
         public async Task<bool> DeleteClientAsync(int id)
         {
-            bool bRt = await _clientRepository.DeleteClientAsync(id);
+            bool bRet = await _clientRepository.DeleteClientAsync(id);
             return bRet;
         }
 
