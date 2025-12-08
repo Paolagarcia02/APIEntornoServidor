@@ -1,7 +1,7 @@
 using System.Data.Common;
 using WorkshopAPI.Exceptions;
 using WorkshopAPI.models;
-using MySql.Data.MySqlService;
+using MySql.Data.MySqlClient;
 
 namespace WorkshopAPI.Repositories
 {
@@ -9,7 +9,7 @@ namespace WorkshopAPI.Repositories
     {
         private readonly string _connectionString;
 
-        public ClientRepository(Iconfiguration configuration)
+        public ServiceRepository(Iconfiguration configuration)
         {
             _connectionString = configuration.GetConnectionString("AutocareDB") ?? "";
         }
@@ -140,6 +140,7 @@ namespace WorkshopAPI.Repositories
                     }
                 }
             }
+            return bRet;
         }
 
 
