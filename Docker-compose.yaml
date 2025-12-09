@@ -1,4 +1,4 @@
-version: '1.0'
+version: '3.8'
 
 services:
   api:
@@ -15,12 +15,10 @@ services:
     image: mysql:8.0
     container_name: mysql
     ports:
-      - "7038:7038"
+      - "7038:3306"
     environment:
-      #MYSQL_USER=root
       - MYSQL_ROOT_PASSWORD=MySup3rP4ssw0rd!
       - MYSQL_DATABASE=AutocareDB
-      - MYSQL_TCP_PORT=7038
     
     volumes:
       - bbddScripts:/var/lib/mysql
